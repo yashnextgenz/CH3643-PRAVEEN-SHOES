@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-ink: #19191a;
+  --color-coal: #222224;
+  --color-white: #ffffff;
+  --color-fog: #a9a9ad;
+  --color-line: #3b3b3e;
+  --color-error: #ff9a8b;
+  /* The blue of the printed logo; used for the logo only. */
+  --color-brand: #76a8db;
+
+  --font-display: var(--font-manrope), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --text-hero: clamp(2.375rem, 1.3rem + 3.6vw, 4.55rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.02em;
+  --text-title: clamp(2.25rem, 1.3rem + 3.6vw, 5rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: clamp(1.875rem, 1.25rem + 2.4vw, 3.75rem);
+  --text-heading--line-height: 1.06;
+  --text-heading--letter-spacing: -0.015em;
+  --text-sub: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --text-sub--line-height: 1.25;
+  --text-sub--letter-spacing: -0.015em;
+  --text-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-lead--line-height: 1.7;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-white);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    text-transform: uppercase;
+  }
+  h3 {
+    font-weight: 400;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+@utility section {
+  padding-block: clamp(4.5rem, 3rem + 6.5vw, 9rem);
+}
+
+@utility rule {
+  height: 1px;
+  background: currentColor;
+}
+
+/* Small capitals for navigation, buttons and labels. */
+@utility caps {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Workshop photographs are black and white until you point at them.
+   Leather and materials keep their colour. */
+@utility mono {
+  filter: grayscale(1) contrast(1.06) brightness(0.92);
+  transition:
+    filter 0.9s var(--ease-out-soft),
+    transform 1.2s var(--ease-out-soft),
+    clip-path 1s var(--ease-out-soft);
+  @media (hover: hover) {
+    &:hover,
+    .group:hover & {
+      filter: none;
+    }
+  }
+}
+
+/* Daylight falling through a tall window: the backdrop of the whole site. */
+@utility shafts {
+  background:
+    linear-gradient(180deg, transparent 45%, var(--color-ink) 96%),
+    linear-gradient(121deg, transparent 14%, rgb(255 255 255 / 0.2) 27%, transparent 35%, transparent 40%, rgb(255 255 255 / 0.34) 51%, transparent 60%, rgb(255 255 255 / 0.13) 68%, transparent 78%),
+    radial-gradient(ellipse 80% 70% at 62% 12%, #67676b 0%, #3a3a3d 45%, var(--color-ink) 82%);
+}
+
+/* The same light, arriving from below the top edge so sections run together. */
+@utility shafts-soft {
+  background:
+    linear-gradient(180deg, var(--color-ink) 0%, transparent 35%, transparent 55%, var(--color-ink) 100%),
+    linear-gradient(121deg, transparent 38%, rgb(255 255 255 / 0.13) 50%, transparent 58%, transparent 62%, rgb(255 255 255 / 0.2) 72%, transparent 84%), var(--color-ink);
+}
+
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.45s var(--ease-out-soft);
+  &:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* Hero entrance runs in CSS so the headline never waits for JavaScript. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@utility animate-rise {
+  animation: rise 1s var(--ease-out-soft) both;
+}
+@utility animate-appear {
+  animation: appear 0.9s var(--ease-out-soft) both;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@utility animate-scroll-cue {
+  animation: scroll-cue 2.2s var(--ease-out-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The floor the finished upper stands on, with light raking across it. */
+@utility stage-floor {
+  background:
+    linear-gradient(180deg, transparent 70%, #111112 70.2%, #2c2c2e 72%, #1c1c1d 100%),
+    linear-gradient(112deg, transparent 18%, rgb(255 255 255 / 0.26) 33%, transparent 45%, rgb(255 255 255 / 0.42) 63%, transparent 78%), #2b2b2d;
+  @media (max-width: 1023px) {
+    background:
+      linear-gradient(180deg, transparent 43%, #111112 43.2%, #2c2c2e 45%, var(--color-ink) 75%),
+      linear-gradient(112deg, transparent 8%, rgb(255 255 255 / 0.22) 30%, transparent 46%, rgb(255 255 255 / 0.4) 66%, transparent 84%), #2b2b2d;
+  }
+}
+
+/* Lines the still picture up with the first frame of the 3D scene (poses in upper-scene.ts). */
+@utility hero-still {
+  top: 18.5%;
+  left: 53%;
+  width: min(59.9vw, 28.3svh);
+  height: auto;
+  translate: -54.6% -16.7%;
+  @media (min-width: 1024px) {
+    top: 57.5%;
+    left: 50.5%;
+    width: min(66svh, 32.3vw);
+    translate: -54.6% -50%;
+  }
+  @media (min-width: 1280px) {
+    width: min(66svh, 37.2vw, 33.5rem);
+  }
+}
